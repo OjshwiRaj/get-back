@@ -530,6 +530,12 @@ main {
   transition: transform 0.45s ease;
 }
 
+.photo-trigger img[src*="photo4.jpg"] {
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+}
+
 .memory-card:hover .photo-trigger img {
   transform: scale(1.03);
 }
@@ -842,7 +848,9 @@ dialog::backdrop {
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
+  max-height: 92dvh;
+  overflow-y: auto;
 }
 
 .dialog-close-btn {
@@ -872,7 +880,7 @@ dialog::backdrop {
 }
 
 .lightbox-figure img {
-  max-height: 68dvh;
+  max-height: min(60dvh, calc(90dvh - 190px));
   width: auto;
   border-radius: var(--radius-sm);
   object-fit: contain;
