@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay a Moment, My Queen — For Piyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to the letter</a>
+
+  <!-- Ambient starlight backdrop (decorative only) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Topbar with music player & reading anchor -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-mark">
+        <span class="crown-glyph" aria-hidden="true">♛</span>
+        <span class="brand-text">For Piyu &middot; Niketa Hazarika</span>
+      </div>
+
+      <div class="audio-dock" role="region" aria-label="Soundtrack player">
+        <button
+          type="button"
+          class="audio-btn"
+          id="playToggleBtn"
+          aria-label="Play soundtrack"
+        >
+          <span class="eq-bars" id="eqBars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="playBtnIcon" aria-hidden="true">▶</span>
+          <span class="audio-btn-label" id="audioTrackLabel">Play &ldquo;Cornelia Street&rdquo;</span>
+        </button>
+
+        <button
+          type="button"
+          class="track-menu-btn"
+          id="trackPickerBtn"
+          aria-haspopup="dialog"
+          aria-label="Choose a song"
+          title="Switch song"
+        >
+          ♫
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <audio id="bgAudio" preload="metadata" loop>
+    <source src="audio/cornelia_street.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Before you walk away</p>
+        <h1 class="hero-title">
+          <span class="script-accent">My Queen,</span>
+          please stay and remember us for one quiet minute.
+        </h1>
+        <p class="hero-lead">
+          If you want to get away, I won&rsquo;t stop your feet &mdash; I could never force your heart.
+          All I ask is that before you close the door, you look back once at the time we spent
+          together, the smiles you didn&rsquo;t fake, and the moments that were truly ours.
+        </p>
+        <div class="hero-actions">
+          <a href="#chapter-calls" class="btn btn-primary">Read my heart ↓</a>
+          <button type="button" class="btn btn-ghost" id="heroPlayBtn">Listen while you read ♫</button>
+        </div>
+      </div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <img
+            src="images/photo3.jpg"
+            alt="Piyu smiling in a purple embroidered salwar kameez at SONABYSS 2026"
+            width="768"
+            height="1376"
+            fetchpriority="high"
+          >
+          <span class="portrait-seal" aria-hidden="true">♛</span>
+        </div>
+        <figcaption>Niketa &mdash; beautiful, marvelous, charming, and always the queen of her own kingdom.</figcaption>
+      </figure>
+    </section>
+
+    <!-- CHAPTER 1: VIDEO CALLS & UNGUARDED JOY -->
+    <section class="chapter" id="chapter-calls">
+      <div class="section-header reveal-card">
+        <p class="chapter-tag">Chapter I &middot; The Quiet Hours</p>
+        <h2>I know you&rsquo;re not the most emotional person &mdash; yet I saw you happy here.</h2>
+        <p class="chapter-intro">
+          Maybe you don&rsquo;t always say everything out loud. Maybe you guard what you feel.
+          Still, I was right there on the other side of the screen, watching your tired face soften,
+          hearing your laugh slip out unguarded. You can&rsquo;t tell me those moments weren&rsquo;t real &mdash;
+          you genuinely enjoyed them, and even for a little while, you felt happy when I was there.
+        </p>
+      </div>
+
+      <div class="triptych-grid">
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/call1.jpg" data-lightbox-caption="Late-night video call &mdash; that quiet, soft smile while I just sat watching you.">
+            <img
+              src="images/call1.jpg"
+              alt="Video call screenshot showing Piyu in a soft blue robe smiling gently while he watches from the corner frame"
+              width="1024"
+              height="665"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">The Soft Smile</span>
+            <span class="cap-note">Even in silence, just being on call with you made the night feel warm.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/call2.jpg" data-lightbox-caption="When your whole face lit up laughing &mdash; one of my favorite sights in the entire world.">
+            <img
+              src="images/call2.jpg"
+              alt="Video call screenshot of Piyu laughing brightly with crinkled eyes"
+              width="1024"
+              height="665"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">That Unfiltered Laugh</span>
+            <span class="cap-note">Tell me honestly &mdash; didn&rsquo;t your heart feel a little lighter right here?</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/call3.jpg" data-lightbox-caption="Playful, teasing, completely yourself &mdash; I miss this version of us more than words can carry.">
+            <img
+              src="images/call3.jpg"
+              alt="Video call screenshot of Piyu playfully pointing during a cheerful conversation"
+              width="1024"
+              height="665"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Being Completely Yourself</span>
+            <span class="cap-note">No walls, no pretending. Just you and me, losing track of the clock.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: SHARED MOMENTS GALLERY -->
+    <section class="chapter" id="chapter-moments">
+      <div class="section-header reveal-card">
+        <p class="chapter-tag">Chapter II &middot; Our Timeline</p>
+        <h2>Every place we stood together is still waiting for you.</h2>
+        <p class="chapter-intro">
+          From the nerve-wracking stages to random café booths and crowded nights under stage lights &mdash;
+          every single one of these frames holds a version of us that was happy just showing up together.
+        </p>
+      </div>
+
+      <div class="masonry-gallery">
+        <figure class="memory-card span-wide reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo7.jpg" data-lightbox-caption="Across the café table &mdash; you talking with your hands, and me completely lost in every word.">
+            <img
+              src="images/photo7.jpg"
+              alt="Sitting together at a cafe booth mid-conversation while he looks at her warmly"
+              width="1376"
+              height="768"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Mid-Sentence, Mid-Coffee</span>
+            <span class="cap-note">You explaining something with your hands, and me just grateful to sit beside you.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo5.jpg" data-lightbox-caption="AI Hackathon 3rd Prize (₹20,000) &mdash; the trophy was the cheque, the real prize was seeing you beam like this.">
+            <img
+              src="images/photo5.jpg"
+              alt="Holding the ₹20,000 3rd Prize AI Hackathon cheque together while Piyu laughs joyfully"
+              width="848"
+              height="1264"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Our Hackathon Win</span>
+            <span class="cap-note">You stayed, you believed, and you smiled harder than I did.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo6.jpg" data-lightbox-caption="Standing side by side after the results &mdash; calm, proud, and together.">
+            <img
+              src="images/photo6.jpg"
+              alt="Standing side by side in the auditorium at the AI Hackathon"
+              width="848"
+              height="1264"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Always In My Corner</span>
+            <span class="cap-note">Even in a crowded hall, you made everything feel steady.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card span-wide reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo2.jpg" data-lightbox-caption="SONABYSS 2026 &mdash; one night, bright lights, and the person I never want to lose.">
+            <img
+              src="images/photo2.jpg"
+              alt="Together in front of the SONABYSS 2026 banner"
+              width="1376"
+              height="768"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">SONABYSS 2026</span>
+            <span class="cap-note">Under all those stage lights, you were still the brightest thing there.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo1.jpg" data-lightbox-caption="Right next to each other at SONABYSS &mdash; I remember every second of standing beside you.">
+            <img
+              src="images/photo1.jpg"
+              alt="Portrait together at SONABYSS 2026"
+              width="768"
+              height="1376"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Side by Side</span>
+            <span class="cap-note">Where I always want to stand &mdash; right next to you.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card reveal-card">
+          <button type="button" class="photo-trigger" data-lightbox-src="images/photo4.jpg" data-lightbox-caption="Topper, Padhaku, Notes Queen &mdash; charming in every single way, even with a full syllabus.">
+            <img
+              src="images/photo4.jpg"
+              alt="Sticker collage of Piyu smiling with Topper and Notes Queen badges"
+              width="848"
+              height="1264"
+              loading="lazy"
+            >
+          </button>
+          <figcaption>
+            <span class="cap-title">Our Notes Queen</span>
+            <span class="cap-note">Brilliant, charming, and impossible not to adore.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: THE ROYAL PROMISE -->
+    <section class="chapter royal-chapter" id="chapter-royal">
+      <div class="royal-card reveal-card">
+        <div class="royal-ornament" aria-hidden="true">✦ ♛ ✦</div>
+        <p class="chapter-tag">Chapter III &middot; From My Knees to Your Throne</p>
+        <h2>You are the Queen of your own kingdom.</h2>
+
+        <div class="royal-prose">
+          <p>
+            I know exactly who you are, Piyu. You are <strong>beautiful</strong>,
+            <strong>marvelous</strong>, and effortlessly <strong>charming</strong> &mdash;
+            the true Queen of your own kingdom. With a smile like yours and a mind like yours,
+            you could have anyone in the world you ever wanted.
+          </p>
+          <p>
+            And me? I want to be the King of that kingdom beside you &mdash; to protect your peace,
+            celebrate every victory of yours, and love you loudly on the days you feel quiet.
+            <em>Yet even being your loyal servant, just staying in your kingdom to see you happy,
+            would work for me.</em>
+          </p>
+          <blockquote class="vow-quote">
+            &ldquo;If you want me to beg in front of you, I will. I will leave every ounce of ego
+            at your door. Whatever satisfies your heart, whatever makes you smile again &mdash;
+            you can make me do it.&rdquo;
+          </blockquote>
+        </div>
+
+        <ul class="devotion-pillars" aria-label="My promises to you">
+          <li>
+            <span class="pillar-icon" aria-hidden="true">❀</span>
+            <div>
+              <h3>No Ego, Only You</h3>
+              <p>I would rather swallow my pride a hundred times than spend one season without you.</p>
+            </div>
+          </li>
+          <li>
+            <span class="pillar-icon" aria-hidden="true">☾</span>
+            <div>
+              <h3>Your Pace, Your Peace</h3>
+              <p>Even when you pull back into silence, I remember the warmth we shared and wait gently.</p>
+            </div>
+          </li>
+          <li>
+            <span class="pillar-icon" aria-hidden="true">♛</span>
+            <div>
+              <h3>Your Crown Comes First</h3>
+              <p>King beside you or servant at your gate &mdash; whatever role keeps you smiling, I&rsquo;ll take it.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: THE RESPONSE / COMMAND THE KING -->
+    <section class="chapter closing-chapter" id="chapter-answer">
+      <div class="closing-box reveal-card">
+        <p class="chapter-tag">Chapter IV &middot; Your Decree</p>
+        <h2>So tell me, my Queen &mdash; what will satisfy your heart?</h2>
+        <p class="closing-lead">
+          You don&rsquo;t have to pretend everything is fixed in one second. Just pick what feels honest
+          right now, or write your own order. Whatever you ask of me, I&rsquo;m listening.
+        </p>
+
+        <div class="decree-grid">
+          <button
+            type="button"
+            class="decree-btn"
+            data-decree="talk"
+          >
+            <span class="decree-title">Let&rsquo;s talk tonight</span>
+            <span class="decree-sub">One honest call, no running away.</span>
+          </button>
+
+          <button
+            type="button"
+            class="decree-btn"
+            data-decree="task"
+          >
+            <span class="decree-title">Make me prove it</span>
+            <span class="decree-sub">Give me a condition or apology to fulfill.</span>
+          </button>
+
+          <button
+            type="button"
+            class="decree-btn"
+            data-decree="time"
+          >
+            <span class="decree-title">I read it, give me a moment</span>
+            <span class="decree-sub">I&rsquo;m thinking about the good memories too.</span>
+          </button>
+        </div>
+
+        <div class="custom-decree-wrap">
+          <button type="button" class="btn btn-primary" id="openDecreeDialogBtn">
+            Write your own command for me ♛
+          </button>
+        </div>
+
+        <div class="decree-response" id="decreeResponse" aria-live="polite" hidden>
+          <p class="response-heading" id="responseHeading"></p>
+          <p class="response-body" id="responseBody"></p>
+          <div class="response-actions">
+            <button type="button" class="btn btn-primary" id="copyReplyBtn">Copy this reply to send me</button>
+            <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with an unguarded heart, just for <strong>Niketa Hazarika (Piyu)</strong>.</p>
+  </footer>
+
+  <!-- LIGHTBOX DIALOG -->
+  <dialog id="lightboxDialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxCaption">
+    <div class="lightbox-shell">
+      <button type="button" class="dialog-close-btn" id="closeLightboxBtn" aria-label="Close photo">✕</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn-ghost" id="prevPhotoBtn">← Previous</button>
+        <button type="button" class="btn btn-ghost" id="nextPhotoBtn">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TRACK PICKER DIALOG -->
+  <dialog id="trackDialog" class="track-dialog" closedby="any" aria-labelledby="trackDialogTitle">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="trackDialogTitle">Choose Our Soundtrack</h2>
+        <button type="button" class="dialog-close-btn" id="closeTrackDialogBtn" aria-label="Close song list">✕</button>
+      </div>
+      <ul class="track-list" id="trackList">
+        <li><button type="button" class="track-item active" data-index="0"><span>1. Cornelia Street</span><em>Lover</em></button></li>
+        <li><button type="button" class="track-item" data-index="1"><span>2. Enchanted</span><em>Speak Now</em></button></li>
+        <li><button type="button" class="track-item" data-index="2"><span>3. invisible string</span><em>folklore</em></button></li>
+        <li><button type="button" class="track-item" data-index="3"><span>4. You Are In Love</span><em>1989</em></button></li>
+        <li><button type="button" class="track-item" data-index="4"><span>5. Long Live</span><em>Speak Now</em></button></li>
+        <li><button type="button" class="track-item" data-index="5"><span>6. Mine</span><em>Speak Now</em></button></li>
+        <li><button type="button" class="track-item" data-index="6"><span>7. Lover</span><em>Lover</em></button></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- CUSTOM COMMAND DIALOG -->
+  <dialog id="decreeDialog" class="track-dialog" closedby="any" aria-labelledby="decreeDialogTitle">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="decreeDialogTitle">Your Royal Command, My Queen</h2>
+        <button type="button" class="dialog-close-btn" id="closeDecreeDialogBtn" aria-label="Close command form">✕</button>
+      </div>
+      <form id="customDecreeForm" class="decree-form">
+        <label for="queenNoteInput">Tell me anything you want me to do, fix, or promise:</label>
+        <textarea
+          id="queenNoteInput"
+          rows="4"
+          placeholder="Say whatever is in your heart, Piyu..."
+          required
+        ></textarea>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelDecreeBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Seal My Decree ♛</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
