@@ -81,6 +81,18 @@ button {
   outline-offset: 3px;
 }
 
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 /* Skip Link */
 .skip-link {
   position: absolute;
@@ -236,6 +248,22 @@ button {
 .track-menu-btn {
   padding: 0.5rem 0.78rem;
   font-size: 0.95rem;
+}
+
+.volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: rgba(45, 22, 39, 0.65);
+}
+
+.volume-slider {
+  width: 68px;
+  height: 4px;
+  accent-color: var(--gold);
+  cursor: pointer;
 }
 
 .audio-btn:hover,
@@ -1011,9 +1039,13 @@ dialog::backdrop {
   }
 
   .audio-btn-label {
-    max-width: 140px;
+    max-width: 118px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .volume-wrap {
+    display: none;
   }
 }

@@ -38,8 +38,33 @@
             <span></span><span></span><span></span>
           </span>
           <span id="playBtnIcon" aria-hidden="true">▶</span>
-          <span class="audio-btn-label" id="audioTrackLabel">Play &ldquo;Cornelia Street&rdquo;</span>
+          <span class="audio-btn-label" id="audioTrackLabel">Cornelia Street</span>
         </button>
+
+        <button
+          type="button"
+          class="track-menu-btn"
+          id="nextTrackBtn"
+          aria-label="Next song"
+          title="Next song"
+        >
+          ⏭
+        </button>
+
+        <div class="volume-wrap">
+          <label for="volumeSlider" class="visually-hidden">Soundtrack volume</label>
+          <input
+            type="range"
+            id="volumeSlider"
+            class="volume-slider"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.75"
+            aria-label="Soundtrack volume"
+            title="Volume"
+          >
+        </div>
 
         <button
           type="button"
@@ -55,7 +80,7 @@
     </div>
   </header>
 
-  <audio id="bgAudio" preload="metadata" loop>
+  <audio id="bgAudio" preload="auto" autoplay>
     <source src="audio/cornelia_street.mp3" type="audio/mpeg">
   </audio>
 
@@ -405,13 +430,13 @@
         <button type="button" class="dialog-close-btn" id="closeTrackDialogBtn" aria-label="Close song list">✕</button>
       </div>
       <ul class="track-list" id="trackList">
-        <li><button type="button" class="track-item active" data-index="0"><span>1. Cornelia Street</span><em>Lover</em></button></li>
-        <li><button type="button" class="track-item" data-index="1"><span>2. Enchanted</span><em>Speak Now</em></button></li>
-        <li><button type="button" class="track-item" data-index="2"><span>3. invisible string</span><em>folklore</em></button></li>
-        <li><button type="button" class="track-item" data-index="3"><span>4. You Are In Love</span><em>1989</em></button></li>
-        <li><button type="button" class="track-item" data-index="4"><span>5. Long Live</span><em>Speak Now</em></button></li>
-        <li><button type="button" class="track-item" data-index="5"><span>6. Mine</span><em>Speak Now</em></button></li>
-        <li><button type="button" class="track-item" data-index="6"><span>7. Lover</span><em>Lover</em></button></li>
+        <li><button type="button" class="track-item active" data-index="0"><span>1. Cornelia Street</span><em>&ldquo;I hope I never lose you&rdquo;</em></button></li>
+        <li><button type="button" class="track-item" data-index="1"><span>2. Enchanted</span><em>&ldquo;Please don&rsquo;t be in love with someone else&rdquo;</em></button></li>
+        <li><button type="button" class="track-item" data-index="2"><span>3. You Are In Love</span><em>The quiet moments we shared</em></button></li>
+        <li><button type="button" class="track-item" data-index="3"><span>4. invisible string</span><em>What brought us together</em></button></li>
+        <li><button type="button" class="track-item" data-index="4"><span>5. Long Live</span><em>The wins &amp; nights I&rsquo;ll never forget</em></button></li>
+        <li><button type="button" class="track-item" data-index="5"><span>6. Mine</span><em>&ldquo;Best thing that&rsquo;s ever been mine&rdquo;</em></button></li>
+        <li><button type="button" class="track-item" data-index="6"><span>7. Lover</span><em>For my Queen</em></button></li>
       </ul>
     </div>
   </dialog>

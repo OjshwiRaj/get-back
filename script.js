@@ -2,13 +2,13 @@
   'use strict';
 
   /* ========================================================================
-     1. SOUNDTRACK PLAYER (USER-INITIATED ONLY)
+     1. SOUNDTRACK PLAYER (AUTOPLAY + USER VOLUME/PAUSE CONTROLS)
      ======================================================================== */
   const TRACKS = [
     { title: 'Cornelia Street', src: 'audio/cornelia_street.mp3' },
     { title: 'Enchanted', src: 'audio/enchanted.mp3' },
-    { title: 'invisible string', src: 'audio/invisible_string.mp3' },
     { title: 'You Are In Love', src: 'audio/you_are_in_love.mp3' },
+    { title: 'invisible string', src: 'audio/invisible_string.mp3' },
     { title: 'Long Live', src: 'audio/long_live.mp3' },
     { title: 'Mine', src: 'audio/mine.mp3' },
     { title: 'Lover', src: 'audio/lover.mp3' }
@@ -17,6 +17,8 @@
   const audio = document.getElementById('bgAudio');
   const audioDock = document.querySelector('.audio-dock');
   const playToggleBtn = document.getElementById('playToggleBtn');
+  const nextTrackBtn = document.getElementById('nextTrackBtn');
+  const volumeSlider = document.getElementById('volumeSlider');
   const heroPlayBtn = document.getElementById('heroPlayBtn');
   const playBtnIcon = document.getElementById('playBtnIcon');
   const audioTrackLabel = document.getElementById('audioTrackLabel');
@@ -26,14 +28,22 @@
   const trackItems = Array.from(document.querySelectorAll('.track-item'));
 
   let currentTrackIndex = 0;
+  let userPaused = false;
+  let cleanupUnlock = () => {};
 
-  function syncAudioUI(isPlaying) {
+  audio.volume = Number.parseFloat(volumeSlider.value) || 0.75;
+
+  function syncAudioUI(isPlaying, awaitingGesture = false) {
     audioDock.classList.toggle('is-playing', isPlaying);
     playBtnIcon.textContent = isPlaying ? '⏸' : '▶';
     const currentTitle = TRACKS[currentTrackIndex].title;
-    audioTrackLabel.textContent = isPlaying
-      ? `Playing "${currentTitle}"`
-      : `Play "${currentTitle}"`;
+    if (isPlaying) {
+      audioTrackLabel.textContent = `Playing "${currentTitle}"`;
+    } else if (awaitingGesture) {
+      audioTrackLabel.textContent = `Tap anywhere · ${currentTitle}`;
+    } else {
+      audioTrackLabel.textContent = `Play "${currentTitle}"`;
+    }
     playToggleBtn.setAttribute(
       'aria-label',
       isPlaying ? `Pause ${currentTitle}` : `Play ${currentTitle}`
@@ -54,9 +64,11 @@
     });
 
     if (shouldPlay) {
+      userPaused = false;
+      cleanupUnlock();
       audio.play()
         .then(() => syncAudioUI(true))
-        .catch(() => syncAudioUI(false));
+        .catch(() => syncAudioUI(false, true));
     } else {
       syncAudioUI(false);
     }
@@ -64,16 +76,59 @@
 
   function togglePlayback() {
     if (audio.paused) {
+      userPaused = false;
+      cleanupUnlock();
       audio.play()
         .then(() => syncAudioUI(true))
         .catch(() => syncAudioUI(false));
     } else {
+      userPaused = true;
+      cleanupUnlock();
       audio.pause();
       syncAudioUI(false);
     }
   }
 
+  function setupAutoplay() {
+    audio.play()
+      .then(() => {
+        syncAudioUI(true);
+      })
+      .catch(() => {
+        syncAudioUI(false, true);
+        const isDedicatedAudioControl = (target) => (
+          playToggleBtn.contains(target) ||
+          heroPlayBtn.contains(target) ||
+          nextTrackBtn.contains(target)
+        );
+        const unlockOnGesture = (event) => {
+          if (userPaused || isDedicatedAudioControl(event.target)) {
+            return;
+          }
+          audio.play()
+            .then(() => {
+              syncAudioUI(true);
+              cleanupUnlock();
+            })
+            .catch(() => {});
+        };
+        cleanupUnlock = () => {
+          document.removeEventListener('pointerdown', unlockOnGesture, true);
+          document.removeEventListener('keydown', unlockOnGesture, true);
+          document.removeEventListener('touchstart', unlockOnGesture, true);
+        };
+        document.addEventListener('pointerdown', unlockOnGesture, true);
+        document.addEventListener('keydown', unlockOnGesture, true);
+        document.addEventListener('touchstart', unlockOnGesture, true);
+      });
+  }
+
+  volumeSlider.addEventListener('input', () => {
+    audio.volume = Number.parseFloat(volumeSlider.value);
+  });
+
   playToggleBtn.addEventListener('click', togglePlayback);
+  nextTrackBtn.addEventListener('click', () => selectTrack(currentTrackIndex + 1, true));
   heroPlayBtn.addEventListener('click', togglePlayback);
   trackPickerBtn.addEventListener('click', () => trackDialog.showModal());
   closeTrackDialogBtn.addEventListener('click', () => trackDialog.close());
@@ -91,6 +146,8 @@
   audio.addEventListener('ended', () => {
     selectTrack(currentTrackIndex + 1, true);
   });
+
+  setupAutoplay();
 
   /* ========================================================================
      2. PHOTO LIGHTBOX (NATIVE MODAL DIALOG)
